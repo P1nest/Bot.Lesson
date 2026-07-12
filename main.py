@@ -3,23 +3,24 @@ import threading
 import time
 
 import telebot
+from config import TOKEN
+
+bot = telebot.TeleBot(TOKEN)
 from telebot import types
 import schedule
 
 from database import *
 from admin import *
 
+import os
 
-TOKEN = "8883471655:AAEXnsJZamb8mVYjXcf4YyCSI0x946AWyMg"
-
-bot = telebot.TeleBot(TOKEN)
+from config import TOKEN
 
 broadcast_mode = set()
 note_mode = {}
 
 START_HOUR = 9
 END_HOUR = 19
-
 
 DAYS_UA = {
     "Monday": "Понеділок",
@@ -30,13 +31,10 @@ DAYS_UA = {
     "Saturday": "Субота",
     "Sunday": "Неділя"
 }
-
-
 def format_date(date_str):
     lesson_date = datetime.strptime(date_str, "%Y-%m-%d")
     day = DAYS_UA[lesson_date.strftime("%A")]
     return f"{day} ({lesson_date.strftime('%d.%m')})"
-
 
 def get_main_keyboard(user_id):
 
@@ -49,7 +47,6 @@ def get_main_keyboard(user_id):
         markup.add("👨‍💼 Адмін")
 
     return markup
-
 
 @bot.message_handler(commands=["start"])
 def start(message):
@@ -117,7 +114,6 @@ def booking(message):
         reply_markup=markup
     )
 
-
 @bot.callback_query_handler(func=lambda call: call.data == "back_to_dates")
 def back_to_dates(call):
 
@@ -157,7 +153,6 @@ def back_to_dates(call):
         message_id=call.message.message_id,
         reply_markup=markup
     )
-
 
 @bot.callback_query_handler(func=lambda call: call.data.startswith("date_"))
 def choose_date(call):
@@ -206,7 +201,6 @@ def choose_date(call):
         parse_mode="HTML",
         reply_markup=markup
     )
-
 
 @bot.callback_query_handler(func=lambda call: call.data == "no_slots")
 def no_slots(call):
@@ -1087,16 +1081,21 @@ def send_broadcast(message):
     )
 
 
-print("🤖 Бот успішно запущений!")
+def start_polling():
+    print("🤖 Бот успішно запущений!")
 
-while True:
-    try:
-        bot.infinity_polling(
-            skip_pending=True,
-            timeout=30,
-            long_polling_timeout=30
-        )
-    except Exception as e:
-        print("\nПОМИЛКА:")
-        print(type(e).__name__)
-        print(e)
+    while True:
+        try:
+            bot.infinity_polling(
+                skip_pending=True,
+                timeout=30,
+                long_polling_timeout=30
+            )
+        except Exception as e:
+            print("\nПОМИЛКА:")
+            print(type(e).__name__)
+            print(e)
+
+
+if __name__ == "__main__":
+    start_polling()

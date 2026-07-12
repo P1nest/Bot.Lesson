@@ -1,6 +1,9 @@
+import os
 
+TOKEN = os.getenv("BOT_TOKEN")
 
-TOKEN = "8883471655:AAEXnsJZamb8mVYjXcf4YyCSI0x946AWyMg"
+if TOKEN is None:
+    TOKEN = "8883471655:AAEXnsJZamb8mVYjXcf4YyCSI0x946AWyMg"
 
 START_HOUR = 9
 END_HOUR = 19
