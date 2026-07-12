@@ -1,0 +1,24 @@
+
+
+TOKEN = "8883471655:AAEXnsJZamb8mVYjXcf4YyCSI0x946AWyMg"
+
+START_HOUR = 9
+END_HOUR = 19
+
+LESSON_DURATION = 1
+
+MAX_ACTIVE_BOOKINGS = 2
+
+OWNER_ID = 1071989826
+
+BOOKING_DAYS = 14
+
+TEACHER_LINK = "https://t.me/Iryna_piekna"
+
+INSTAGRAM_LINK = "https://instagram.com/"
+
+ADMINS = [
+    1071989826,
+    746844839
+]
+
